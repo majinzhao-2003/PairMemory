@@ -1,0 +1,16 @@
+{
+  "chatlab": { "version": "0.0.2", "exportedAt": 1741579200 },
+  "meta": { "name": "演示专用·小满和阿禾（虚构）", "platform": "wechat", "type": "private", "ownerId": "demo-a" },
+  "members": [
+    { "platformId": "demo-a", "accountName": "小满" },
+    { "platformId": "demo-b", "accountName": "阿禾" }
+  ],
+  "messages": [
+    { "sender": "demo-a", "accountName": "小满", "timestamp": 1741352400, "type": 0, "content": "周日去海边还是植物园？" },
+    { "sender": "demo-b", "accountName": "阿禾", "timestamp": 1741352460, "type": 0, "content": "我想去海边，下午两点见面吧。" },
+    { "sender": "demo-b", "accountName": "阿禾", "timestamp": 1741438800, "type": 0, "content": "明天海边风大，改去植物园吧。下午三点在南门见。" },
+    { "sender": "demo-a", "accountName": "小满", "timestamp": 1741438860, "type": 0, "content": "好，植物园南门，下午三点。我带两杯热饮，你选什么？" },
+    { "sender": "demo-b", "accountName": "阿禾", "timestamp": 1741438920, "type": 0, "content": "我要热桂花乌龙，不加糖。谢谢！" },
+    { "sender": "demo-a", "accountName": "小满", "timestamp": 1741438980, "type": 0, "content": "记下了，我自己喝热拿铁。" }
+  ]
+}

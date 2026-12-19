@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PairMemory · 我们的记忆</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<!-- Sign-in, first setup and root setup. Everything else is built by app.js. -->
+<main id="gate" class="gate" hidden>
+  <div class="gate-card">
+    <div class="brand big"><span class="logo">P</span><div><b>PairMemory</b><small>两个人的聊天与记忆档案</small></div></div>
+
+    <form id="login-form" class="stack" hidden>
+      <label>名字<input id="ln" autocomplete="username" required></label>
+      <label>密码<input id="lp" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary wide" type="submit">登录</button>
+    </form>
+
+    <form id="reset-form" class="stack notice" hidden>
+      <b>重设 root 密码</b>
+      <p class="muted small">检测到 NAS 上的 reset-password，30 分钟内有效，重设后会自动删除。两个人的密码请登录 root 后在「管理」里重设。</p>
+      <label>新的 root 密码（至少 10 位）<input id="rp" type="password" minlength="10" autocomplete="new-password" required></label>
+      <button class="btn primary wide" type="submit">重设 root 密码</button>
+    </form>
+
+    <form id="root-form" class="stack notice" hidden>
+      <b>创建 root 超级管理员</b>
+      <p class="muted small">在 Docker 的容器日志里找到「root 超级管理员设置码」。创建后，两个人的账号会改为普通账户，模型配置等只能用 root 操作。</p>
+      <label>root 设置码<input id="rc" autocomplete="off" required></label>
+      <label>root 密码（至少 10 位）<input id="rpw" type="password" autocomplete="new-password" minlength="10" required></label>
+      <button class="btn primary wide" type="submit">创建 root</button>
+    </form>
+
+    <form id="setup-form" class="stack" hidden>
+      <p class="muted small">首次使用：设置码在容器日志里。两个人各一个普通账号，另设一个 root 超级管理员。</p>
+      <label>设置码<input id="code" autocomplete="off" required></label>
+      <div class="grid2">
+        <label>第一个人的名字<input id="n1" required></label>
+        <label>密码（至少 8 位）<input id="p1" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>第二个人的名字<input id="n2" required></label>
+        <label>密码（至少 8 位）<input id="p2" type="password" minlength="8" autocomplete="new-password" required></label>
+      </div>
+      <label>root 密码（至少 10 位）<input id="p0" type="password" minlength="10" autocomplete="new-password" required></label>
+      <button class="btn primary wide" type="submit">完成设置</button>
+    </form>
+  </div>
+</main>
+
+
+<div id="shell" class="shell" hidden>
+  <aside class="side">
+    <div class="brand"><span class="logo">P</span><div><b>PairMemory</b><small id="side-range"></small></div></div>
+    <nav id="nav" class="nav"></nav>
+    <div class="me">
+      <div class="avatar" id="me-avatar"></div>
+      <div class="me-text"><b id="me-name"></b><small id="me-role"></small></div>
+      <button class="icon-btn" id="logout" title="退出登录" aria-label="退出登录"></button>
+    </div>
+  </aside>
+  <header class="topbar"><span class="logo sm">P</span><b id="top-title"></b><button class="icon-btn" id="logout2" aria-label="退出登录"></button></header>
+  <section id="view" class="view"></section>
+  <nav id="tabbar" class="tabbar"></nav>
+</div>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true">
+    <div class="drawer-head"><b id="drawer-title"></b><button class="icon-btn" id="drawer-close" aria-label="关闭"></button></div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

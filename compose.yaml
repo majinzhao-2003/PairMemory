@@ -1,0 +1,26 @@
+services:
+  pairmemory:
+    image: python:3.12-slim
+    restart: unless-stopped
+    working_dir: /app
+    command: ["python", "-B", "-u", "/app/server.py"]
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      PM_BIND: "0.0.0.0"
+      PM_DB: /data/pairmemory.sqlite
+      PM_MEDIA: /import
+      PM_PUBLIC_URL: ${PM_PUBLIC_URL:-}
+      PM_CODEX_BASE: ${PM_CODEX_BASE:-}
+      PM_CODEX_KEY: ${PM_CODEX_KEY:-}
+      PM_GEMINI_KEY: ${PM_GEMINI_KEY:-}
+      PM_WECOM_BOT_ID: ${PM_WECOM_BOT_ID:-}
+      PM_WECOM_SECRET: ${PM_WECOM_SECRET:-}
+      PM_PROXY: ${PM_PROXY:-}
+    ports:
+      - "127.0.0.1:${PM_HOST_PORT:-8765}:8765"
+    volumes:
+      - ./app:/app:ro
+      - ./data:/data
+      - ./CHATLAB-JSONL:/import:ro
